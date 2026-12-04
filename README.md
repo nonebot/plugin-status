@@ -28,7 +28,7 @@ _✨ NoneBot 服务器状态（CPU, Memory, Disk Usage）查看插件 ✨_
   <a href="https://pypi.python.org/pypi/nonebot-plugin-status">
     <img src="https://img.shields.io/pypi/v/nonebot-plugin-status.svg" alt="pypi">
   </a>
-  <img src="https://img.shields.io/badge/python-3.8+-blue.svg" alt="python">
+  <img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="python">
 </p>
 
 ## 使用方式
@@ -85,7 +85,7 @@ OneBot:
   - per_cpu_usage (`List[float]`): 每个 CPU 核心的使用率
   - memory_usage (`svmem`): 内存使用情况，包含 total, available, percent, used, free(, active, inactive, buffers, cached, shared) 属性
   - swap_usage (`sswap`): 内存使用情况，包含 total, used, free, percent, sin, sout 属性
-  - disk_usage (`Dict[str, psutil._common.sdiskusage]`): 磁盘使用率，包含 total, used, free, percent 属性
+  - disk_usage: 按挂载点索引的磁盘使用情况，包含 `total`、`used`、`free`、`percent` 属性
   - uptime (`datetime`): 服务器运行时间
   - runtime (`datetime`): NoneBot 运行时间
   - bot_connect_time (`Dict[str, datetime]`): 机器人连接时间
@@ -103,4 +103,13 @@ Disk:
   {{ name }}: {{ "%02d" % usage.percent }}%
 {% endfor %}
 '
+```
+
+## 本地开发
+
+```sh
+uv sync --all-extras --locked
+uv run pre-commit install
+uv run ruff check
+uv run ruff format --check
 ```

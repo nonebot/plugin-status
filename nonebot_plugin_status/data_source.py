@@ -11,14 +11,26 @@ __author__ = "yanyongyu"
 
 import asyncio
 from datetime import datetime
-from typing import TYPE_CHECKING, Optional
+from typing import Optional, Protocol
 
-import psutil
+from nonebot import get_driver, logger
 from nonebot.adapters import Bot
-from nonebot import logger, get_driver
+import psutil
 
-if TYPE_CHECKING:
-    from psutil._common import sdiskusage
+
+class _DiskUsage(Protocol):
+    @property
+    def total(self) -> int: ...
+
+    @property
+    def used(self) -> int: ...
+
+    @property
+    def free(self) -> int: ...
+
+    @property
+    def percent(self) -> float: ...
+
 
 CURRENT_TIMEZONE = datetime.now().astimezone().tzinfo
 
@@ -82,14 +94,14 @@ def get_swap_status():
     return psutil.swap_memory()
 
 
-def _get_disk_usage(path: str) -> Optional["sdiskusage"]:
+def _get_disk_usage(path: str) -> Optional[_DiskUsage]:
     try:
         return psutil.disk_usage(path)
     except Exception as e:
         logger.warning(f"Could not get disk usage for {path}: {e!r}")
 
 
-def get_disk_usage() -> dict[str, "sdiskusage"]:
+def get_disk_usage() -> dict[str, _DiskUsage]:
     """Get the disk usage status."""
     disk_parts = psutil.disk_partitions()
     return {
