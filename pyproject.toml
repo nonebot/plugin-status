@@ -1,56 +1,55 @@
-[tool.poetry]
+[project]
 name = "nonebot-plugin-status"
 version = "0.9.0"
 description = "Check your server status (CPU, Memory, Disk Usage) via nonebot"
 license = "MIT"
-authors = ["yanyongyu <yyy@nonebot.dev>"]
+license-files = ["LICENSE"]
+authors = [{ name = "yanyongyu", email = "yyy@nonebot.dev" }]
+requires-python = ">=3.9,<4.0"
 readme = "README.md"
-homepage = "https://github.com/nonebot/plugin-status"
-repository = "https://github.com/nonebot/plugin-status"
-documentation = "https://github.com/nonebot/plugin-status#readme"
 keywords = ["nonebot", "nonebot2", "server", "status"]
+dependencies = [
+  "jinja2 >=3.0.0, <4.0.0",
+  "humanize >=4.0.0, <5.0.0",
+  "nonebot2 >=2.2.0, <3.0.0",
+  "psutil >=5.7.2, <8.0.0",
+]
 
-[tool.poetry.dependencies]
-python = "^3.9"
-Jinja2 = "^3.0.0"
-humanize = "^4.0.0"
-nonebot2 = "^2.2.0"
-psutil = ">=5.7.2, <8.0.0"
-nonebot-adapter-onebot = { version = "^2.0.0-beta.1", optional = true }
+[project.urls]
+Homepage = "https://github.com/nonebot/plugin-status"
+Repository = "https://github.com/nonebot/plugin-status"
+Documentation = "https://github.com/nonebot/plugin-status#readme"
 
-[tool.poetry.group.dev.dependencies]
-ruff = "^0.6.0"
-isort = "^5.10.1"
-black = "^24.0.0"
-nonemoji = "^0.1.3"
-pre-commit = "^3.3.0"
+[project.optional-dependencies]
+onebot = ["nonebot-adapter-onebot >=2.0.0b1, <3.0.0"]
 
-[tool.poetry.extras]
-onebot = ["nonebot-adapter-onebot"]
+[dependency-groups]
+dev = [
+  "ruff >=0.17.6, <0.18.0",
+  "nonemoji >=0.1.4, <0.2.0",
+  "pre-commit >=4.0.0, <5.0.0",
+]
 
-[tool.black]
-line-length = 88
-include = '\.pyi?$'
-extend-exclude = '''
-'''
+[build-system]
+requires = ["uv_build >=0.13.12, <0.14.0"]
+build-backend = "uv_build"
 
-[tool.isort]
-profile = "black"
-line_length = 88
-length_sort = true
-skip_gitignore = true
-force_sort_within_sections = true
-extra_standard_library = ["typing_extensions"]
+[tool.uv.build-backend]
+module-root = ""
 
 [tool.ruff]
 line-length = 88
 target-version = "py39"
+
+[tool.ruff.format]
+line-ending = "lf"
 
 [tool.ruff.lint]
 select = [
   "F",     # Pyflakes
   "W",     # pycodestyle warnings
   "E",     # pycodestyle errors
+  "I",     # isort
   "UP",    # pyupgrade
   "ASYNC", # flake8-async
   "C4",    # flake8-comprehensions
@@ -59,6 +58,7 @@ select = [
   "PYI",   # flake8-pyi
   "PT",    # flake8-pytest-style
   "Q",     # flake8-quotes
+  "TID",   # flake8-tidy-imports
   "RUF",   # Ruff-specific rules
 ]
 ignore = [
@@ -69,18 +69,20 @@ ignore = [
   "RUF003", # ambiguous-unicode-character-comment
 ]
 
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+extra-standard-library = ["typing_extensions"]
+
 [tool.ruff.lint.flake8-pytest-style]
 fixture-parentheses = false
 mark-parentheses = false
+
+[tool.ruff.lint.pyupgrade]
+keep-runtime-typing = true
 
 [tool.pyright]
 pythonVersion = "3.9"
 pythonPlatform = "All"
 
 typeCheckingMode = "standard"
-reportShadowedImports = false
 disableBytesTypePromotions = true
-
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"

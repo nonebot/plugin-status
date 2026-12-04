@@ -9,29 +9,29 @@
 
 __author__ = "yanyongyu"
 
-import inspect
 import contextlib
+import inspect
 from typing import Any
 
 from jinja2 import Environment
-from nonebot.matcher import Matcher
+from jinja2.meta import find_undeclared_variables
 from nonebot import get_plugin_config
+from nonebot.matcher import Matcher
 from nonebot.permission import SUPERUSER
 from nonebot.plugin import PluginMetadata
-from jinja2.meta import find_undeclared_variables
 
 from .config import Config
-from .helpers import humanize_date, relative_time, humanize_delta
 from .data_source import (
-    get_uptime,
+    get_bot_connect_time,
     get_cpu_status,
     get_disk_usage,
-    per_cpu_status,
-    get_swap_status,
     get_memory_status,
-    get_bot_connect_time,
     get_nonebot_run_time,
+    get_swap_status,
+    get_uptime,
+    per_cpu_status,
 )
+from .helpers import humanize_date, humanize_delta, relative_time
 
 __plugin_meta__ = PluginMetadata(
     name="服务器状态查看",

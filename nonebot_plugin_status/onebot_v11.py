@@ -9,9 +9,9 @@
 
 __author__ = "yanyongyu"
 
-from nonebot.rule import to_me
-from nonebot import on_type, on_message
+from nonebot import on_message, on_type
 from nonebot.adapters.onebot.v11 import PokeNotifyEvent, PrivateMessageEvent
+from nonebot.rule import to_me
 
 from . import server_status, status_config, status_permission
 
